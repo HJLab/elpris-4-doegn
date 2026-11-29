@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T22:09:16.548Z",
+  "updatedAt": "2026-11-29T18:44:38.419Z",
   "metric": "spot_ex_vat_mae",
   "observations": [
     {
@@ -64957,6 +64957,1230 @@
       "actualSpotExVat": 1.4580628375,
       "errorOre": 14.42,
       "rawForecastSpotExVat": 1.1939
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T00:00",
+      "forecastSpotExVat": 1.5754,
+      "actualSpotExVat": 1.4646957222499997,
+      "errorOre": 11.07,
+      "rawForecastSpotExVat": 1.4554
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T00:00",
+      "forecastSpotExVat": 1.4117,
+      "actualSpotExVat": 1.4646957222499997,
+      "errorOre": 5.3,
+      "rawForecastSpotExVat": 1.2917
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T00:00",
+      "forecastSpotExVat": 1.7111,
+      "actualSpotExVat": 1.4646957222499997,
+      "errorOre": 24.64,
+      "rawForecastSpotExVat": 1.5911
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T00:00",
+      "forecastSpotExVat": 1.6674,
+      "actualSpotExVat": 1.43745411,
+      "errorOre": 22.99,
+      "rawForecastSpotExVat": 1.5474
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T00:00",
+      "forecastSpotExVat": 1.5857,
+      "actualSpotExVat": 1.43745411,
+      "errorOre": 14.82,
+      "rawForecastSpotExVat": 1.4657
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T00:00",
+      "forecastSpotExVat": 1.6589,
+      "actualSpotExVat": 1.43745411,
+      "errorOre": 22.14,
+      "rawForecastSpotExVat": 1.5389
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T01:00",
+      "forecastSpotExVat": 1.5212,
+      "actualSpotExVat": 1.412006115,
+      "errorOre": 10.92,
+      "rawForecastSpotExVat": 1.4012
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T01:00",
+      "forecastSpotExVat": 1.3248,
+      "actualSpotExVat": 1.412006115,
+      "errorOre": 8.72,
+      "rawForecastSpotExVat": 1.2048
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T01:00",
+      "forecastSpotExVat": 1.6487,
+      "actualSpotExVat": 1.412006115,
+      "errorOre": 23.67,
+      "rawForecastSpotExVat": 1.5287
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T01:00",
+      "forecastSpotExVat": 1.7798,
+      "actualSpotExVat": 1.41122138025,
+      "errorOre": 36.86,
+      "rawForecastSpotExVat": 1.6598
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T01:00",
+      "forecastSpotExVat": 1.5137,
+      "actualSpotExVat": 1.41122138025,
+      "errorOre": 10.25,
+      "rawForecastSpotExVat": 1.3937
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T01:00",
+      "forecastSpotExVat": 1.5938,
+      "actualSpotExVat": 1.41122138025,
+      "errorOre": 18.26,
+      "rawForecastSpotExVat": 1.4738
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T02:00",
+      "forecastSpotExVat": 1.5247,
+      "actualSpotExVat": 1.3669210402499998,
+      "errorOre": 15.78,
+      "rawForecastSpotExVat": 1.4047
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T02:00",
+      "forecastSpotExVat": 1.3334,
+      "actualSpotExVat": 1.3669210402499998,
+      "errorOre": 3.35,
+      "rawForecastSpotExVat": 1.2134
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T02:00",
+      "forecastSpotExVat": 1.5446,
+      "actualSpotExVat": 1.3669210402499998,
+      "errorOre": 17.77,
+      "rawForecastSpotExVat": 1.4246
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T02:00",
+      "forecastSpotExVat": 1.8367,
+      "actualSpotExVat": 1.3661176027500002,
+      "errorOre": 47.06,
+      "rawForecastSpotExVat": 1.7167
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T02:00",
+      "forecastSpotExVat": 1.5102,
+      "actualSpotExVat": 1.3661176027500002,
+      "errorOre": 14.41,
+      "rawForecastSpotExVat": 1.3902
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T02:00",
+      "forecastSpotExVat": 1.5088,
+      "actualSpotExVat": 1.3661176027500002,
+      "errorOre": 14.27,
+      "rawForecastSpotExVat": 1.3888
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T03:00",
+      "forecastSpotExVat": 1.5271,
+      "actualSpotExVat": 1.35025471875,
+      "errorOre": 17.68,
+      "rawForecastSpotExVat": 1.4071
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T03:00",
+      "forecastSpotExVat": 1.3453,
+      "actualSpotExVat": 1.35025471875,
+      "errorOre": 0.5,
+      "rawForecastSpotExVat": 1.2253
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T03:00",
+      "forecastSpotExVat": 1.5825,
+      "actualSpotExVat": 1.35025471875,
+      "errorOre": 23.22,
+      "rawForecastSpotExVat": 1.4625
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T03:00",
+      "forecastSpotExVat": 1.8114,
+      "actualSpotExVat": 1.34937653125,
+      "errorOre": 46.2,
+      "rawForecastSpotExVat": 1.6914
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T03:00",
+      "forecastSpotExVat": 1.5547,
+      "actualSpotExVat": 1.34937653125,
+      "errorOre": 20.53,
+      "rawForecastSpotExVat": 1.4347
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T03:00",
+      "forecastSpotExVat": 1.5107,
+      "actualSpotExVat": 1.34937653125,
+      "errorOre": 16.13,
+      "rawForecastSpotExVat": 1.3907
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T04:00",
+      "forecastSpotExVat": 1.5229,
+      "actualSpotExVat": 1.3492083767499998,
+      "errorOre": 17.37,
+      "rawForecastSpotExVat": 1.4029
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T04:00",
+      "forecastSpotExVat": 1.3477,
+      "actualSpotExVat": 1.3492083767499998,
+      "errorOre": 0.15,
+      "rawForecastSpotExVat": 1.2277
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T04:00",
+      "forecastSpotExVat": 1.6045,
+      "actualSpotExVat": 1.3492083767499998,
+      "errorOre": 25.53,
+      "rawForecastSpotExVat": 1.4845
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T04:00",
+      "forecastSpotExVat": 1.8253,
+      "actualSpotExVat": 1.34851706875,
+      "errorOre": 47.68,
+      "rawForecastSpotExVat": 1.7053
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T04:00",
+      "forecastSpotExVat": 1.5779,
+      "actualSpotExVat": 1.34851706875,
+      "errorOre": 22.94,
+      "rawForecastSpotExVat": 1.4579
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T04:00",
+      "forecastSpotExVat": 1.5609,
+      "actualSpotExVat": 1.34851706875,
+      "errorOre": 21.24,
+      "rawForecastSpotExVat": 1.4409
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T05:00",
+      "forecastSpotExVat": 1.591,
+      "actualSpotExVat": 1.4416020170000001,
+      "errorOre": 14.94,
+      "rawForecastSpotExVat": 1.471
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T05:00",
+      "forecastSpotExVat": 1.4452,
+      "actualSpotExVat": 1.4416020170000001,
+      "errorOre": 0.36,
+      "rawForecastSpotExVat": 1.3252
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T05:00",
+      "forecastSpotExVat": 1.7599,
+      "actualSpotExVat": 1.4416020170000001,
+      "errorOre": 31.83,
+      "rawForecastSpotExVat": 1.6399
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T05:00",
+      "forecastSpotExVat": 1.9258,
+      "actualSpotExVat": 1.449823076,
+      "errorOre": 47.6,
+      "rawForecastSpotExVat": 1.8058
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T05:00",
+      "forecastSpotExVat": 1.7265,
+      "actualSpotExVat": 1.449823076,
+      "errorOre": 27.67,
+      "rawForecastSpotExVat": 1.6065
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T05:00",
+      "forecastSpotExVat": 1.624,
+      "actualSpotExVat": 1.449823076,
+      "errorOre": 17.42,
+      "rawForecastSpotExVat": 1.504
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T06:00",
+      "forecastSpotExVat": 1.9146,
+      "actualSpotExVat": 1.6762388025000001,
+      "errorOre": 23.84,
+      "rawForecastSpotExVat": 1.7946
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T06:00",
+      "forecastSpotExVat": 1.7978,
+      "actualSpotExVat": 1.6762388025000001,
+      "errorOre": 12.16,
+      "rawForecastSpotExVat": 1.6778
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T06:00",
+      "forecastSpotExVat": 2.1682,
+      "actualSpotExVat": 1.6762388025000001,
+      "errorOre": 49.2,
+      "rawForecastSpotExVat": 2.0482
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T06:00",
+      "forecastSpotExVat": 2.1609,
+      "actualSpotExVat": 1.8731894912499998,
+      "errorOre": 28.77,
+      "rawForecastSpotExVat": 2.0409
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T06:00",
+      "forecastSpotExVat": 2.1595,
+      "actualSpotExVat": 1.8731894912499998,
+      "errorOre": 28.63,
+      "rawForecastSpotExVat": 2.0395
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T06:00",
+      "forecastSpotExVat": 2.1287,
+      "actualSpotExVat": 1.8731894912499998,
+      "errorOre": 25.55,
+      "rawForecastSpotExVat": 2.0087
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T07:00",
+      "forecastSpotExVat": 2.1611,
+      "actualSpotExVat": 1.9974397817500003,
+      "errorOre": 16.37,
+      "rawForecastSpotExVat": 2.0411
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T07:00",
+      "forecastSpotExVat": 2.0859,
+      "actualSpotExVat": 1.9974397817500003,
+      "errorOre": 8.85,
+      "rawForecastSpotExVat": 1.9659
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T07:00",
+      "forecastSpotExVat": 2.4745,
+      "actualSpotExVat": 1.9974397817500003,
+      "errorOre": 47.71,
+      "rawForecastSpotExVat": 2.3545
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T07:00",
+      "forecastSpotExVat": 2.3291,
+      "actualSpotExVat": 2.18671121,
+      "errorOre": 14.24,
+      "rawForecastSpotExVat": 2.2091
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T07:00",
+      "forecastSpotExVat": 2.395,
+      "actualSpotExVat": 2.18671121,
+      "errorOre": 20.83,
+      "rawForecastSpotExVat": 2.275
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T07:00",
+      "forecastSpotExVat": 2.374,
+      "actualSpotExVat": 2.18671121,
+      "errorOre": 18.73,
+      "rawForecastSpotExVat": 2.254
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T08:00",
+      "forecastSpotExVat": 2.1766,
+      "actualSpotExVat": 2.130751801,
+      "errorOre": 4.58,
+      "rawForecastSpotExVat": 2.0566
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T08:00",
+      "forecastSpotExVat": 2.0691,
+      "actualSpotExVat": 2.130751801,
+      "errorOre": 6.17,
+      "rawForecastSpotExVat": 1.9491
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T08:00",
+      "forecastSpotExVat": 2.5005,
+      "actualSpotExVat": 2.130751801,
+      "errorOre": 36.97,
+      "rawForecastSpotExVat": 2.3805
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T08:00",
+      "forecastSpotExVat": 2.3301,
+      "actualSpotExVat": 2.2641573925,
+      "errorOre": 6.59,
+      "rawForecastSpotExVat": 2.2101
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T08:00",
+      "forecastSpotExVat": 2.3057,
+      "actualSpotExVat": 2.2641573925,
+      "errorOre": 4.15,
+      "rawForecastSpotExVat": 2.1857
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T08:00",
+      "forecastSpotExVat": 2.3894,
+      "actualSpotExVat": 2.2641573925,
+      "errorOre": 12.52,
+      "rawForecastSpotExVat": 2.2694
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T09:00",
+      "forecastSpotExVat": 2.1683,
+      "actualSpotExVat": 2.12989245425,
+      "errorOre": 3.84,
+      "rawForecastSpotExVat": 2.0483
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T09:00",
+      "forecastSpotExVat": 1.9585,
+      "actualSpotExVat": 2.12989245425,
+      "errorOre": 17.14,
+      "rawForecastSpotExVat": 1.8385
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T09:00",
+      "forecastSpotExVat": 2.3185,
+      "actualSpotExVat": 2.12989245425,
+      "errorOre": 18.86,
+      "rawForecastSpotExVat": 2.1985
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T09:00",
+      "forecastSpotExVat": 2.3061,
+      "actualSpotExVat": 2.21554099475,
+      "errorOre": 9.06,
+      "rawForecastSpotExVat": 2.1861
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T09:00",
+      "forecastSpotExVat": 2.1936,
+      "actualSpotExVat": 2.21554099475,
+      "errorOre": 2.19,
+      "rawForecastSpotExVat": 2.0736
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T09:00",
+      "forecastSpotExVat": 2.3625,
+      "actualSpotExVat": 2.21554099475,
+      "errorOre": 14.7,
+      "rawForecastSpotExVat": 2.2425
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T10:00",
+      "forecastSpotExVat": 1.9688,
+      "actualSpotExVat": 2.0105374,
+      "errorOre": 4.17,
+      "rawForecastSpotExVat": 1.8488
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T10:00",
+      "forecastSpotExVat": 1.806,
+      "actualSpotExVat": 2.0105374,
+      "errorOre": 20.45,
+      "rawForecastSpotExVat": 1.686
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T10:00",
+      "forecastSpotExVat": 2.0922,
+      "actualSpotExVat": 2.0105374,
+      "errorOre": 8.17,
+      "rawForecastSpotExVat": 1.9722
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T10:00",
+      "forecastSpotExVat": 2.1926,
+      "actualSpotExVat": 2.1619172327500005,
+      "errorOre": 3.07,
+      "rawForecastSpotExVat": 2.0726
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T10:00",
+      "forecastSpotExVat": 2.0202,
+      "actualSpotExVat": 2.1619172327500005,
+      "errorOre": 14.17,
+      "rawForecastSpotExVat": 1.9002
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T10:00",
+      "forecastSpotExVat": 2.1467,
+      "actualSpotExVat": 2.1619172327500005,
+      "errorOre": 1.52,
+      "rawForecastSpotExVat": 2.0267
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T11:00",
+      "forecastSpotExVat": 1.9599,
+      "actualSpotExVat": 1.8670797322500001,
+      "errorOre": 9.28,
+      "rawForecastSpotExVat": 1.8399
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T11:00",
+      "forecastSpotExVat": 1.7217,
+      "actualSpotExVat": 1.8670797322500001,
+      "errorOre": 14.54,
+      "rawForecastSpotExVat": 1.6017
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T11:00",
+      "forecastSpotExVat": 2.0864,
+      "actualSpotExVat": 1.8670797322500001,
+      "errorOre": 21.93,
+      "rawForecastSpotExVat": 1.9664
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T11:00",
+      "forecastSpotExVat": 2.1804,
+      "actualSpotExVat": 2.0953825885,
+      "errorOre": 8.5,
+      "rawForecastSpotExVat": 2.0604
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T11:00",
+      "forecastSpotExVat": 1.9385,
+      "actualSpotExVat": 2.0953825885,
+      "errorOre": 15.69,
+      "rawForecastSpotExVat": 1.8185
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T11:00",
+      "forecastSpotExVat": 2.1568,
+      "actualSpotExVat": 2.0953825885,
+      "errorOre": 6.14,
+      "rawForecastSpotExVat": 2.0368
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T12:00",
+      "forecastSpotExVat": 1.8965,
+      "actualSpotExVat": 1.7745553185,
+      "errorOre": 12.19,
+      "rawForecastSpotExVat": 1.7765
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T12:00",
+      "forecastSpotExVat": 1.7056,
+      "actualSpotExVat": 1.7745553185,
+      "errorOre": 6.9,
+      "rawForecastSpotExVat": 1.5856
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T12:00",
+      "forecastSpotExVat": 2.032,
+      "actualSpotExVat": 1.7745553185,
+      "errorOre": 25.74,
+      "rawForecastSpotExVat": 1.912
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T12:00",
+      "forecastSpotExVat": 2.1644,
+      "actualSpotExVat": 2.03499513375,
+      "errorOre": 12.94,
+      "rawForecastSpotExVat": 2.0444
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T12:00",
+      "forecastSpotExVat": 1.9889,
+      "actualSpotExVat": 2.03499513375,
+      "errorOre": 4.61,
+      "rawForecastSpotExVat": 1.8689
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T12:00",
+      "forecastSpotExVat": 2.1975,
+      "actualSpotExVat": 2.03499513375,
+      "errorOre": 16.25,
+      "rawForecastSpotExVat": 2.0775
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T13:00",
+      "forecastSpotExVat": 1.882,
+      "actualSpotExVat": 1.7998911857500002,
+      "errorOre": 8.21,
+      "rawForecastSpotExVat": 1.762
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T13:00",
+      "forecastSpotExVat": 1.628,
+      "actualSpotExVat": 1.7998911857500002,
+      "errorOre": 17.19,
+      "rawForecastSpotExVat": 1.508
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T13:00",
+      "forecastSpotExVat": 2.0596,
+      "actualSpotExVat": 1.7998911857500002,
+      "errorOre": 25.97,
+      "rawForecastSpotExVat": 1.9396
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T13:00",
+      "forecastSpotExVat": 2.1597,
+      "actualSpotExVat": 2.139907128,
+      "errorOre": 1.98,
+      "rawForecastSpotExVat": 2.0397
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T13:00",
+      "forecastSpotExVat": 1.9745,
+      "actualSpotExVat": 2.139907128,
+      "errorOre": 16.54,
+      "rawForecastSpotExVat": 1.8545
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T13:00",
+      "forecastSpotExVat": 2.224,
+      "actualSpotExVat": 2.139907128,
+      "errorOre": 8.41,
+      "rawForecastSpotExVat": 2.104
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T14:00",
+      "forecastSpotExVat": 1.9176,
+      "actualSpotExVat": 1.8538699245,
+      "errorOre": 6.37,
+      "rawForecastSpotExVat": 1.7976
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T14:00",
+      "forecastSpotExVat": 1.8191,
+      "actualSpotExVat": 1.8538699245,
+      "errorOre": 3.48,
+      "rawForecastSpotExVat": 1.6991
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T14:00",
+      "forecastSpotExVat": 2.1715,
+      "actualSpotExVat": 1.8538699245,
+      "errorOre": 31.76,
+      "rawForecastSpotExVat": 2.0515
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T14:00",
+      "forecastSpotExVat": 2.2318,
+      "actualSpotExVat": 2.2780024292500003,
+      "errorOre": 4.62,
+      "rawForecastSpotExVat": 2.1118
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T14:00",
+      "forecastSpotExVat": 2.0168,
+      "actualSpotExVat": 2.2780024292500003,
+      "errorOre": 26.12,
+      "rawForecastSpotExVat": 1.8968
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T14:00",
+      "forecastSpotExVat": 2.1921,
+      "actualSpotExVat": 2.2780024292500003,
+      "errorOre": 8.59,
+      "rawForecastSpotExVat": 2.0721
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T15:00",
+      "forecastSpotExVat": 2.0075,
+      "actualSpotExVat": 1.87914977075,
+      "errorOre": 12.84,
+      "rawForecastSpotExVat": 1.8875
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T15:00",
+      "forecastSpotExVat": 1.8461,
+      "actualSpotExVat": 1.87914977075,
+      "errorOre": 3.3,
+      "rawForecastSpotExVat": 1.7261
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T15:00",
+      "forecastSpotExVat": 2.1533,
+      "actualSpotExVat": 1.87914977075,
+      "errorOre": 27.42,
+      "rawForecastSpotExVat": 2.0333
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T15:00",
+      "forecastSpotExVat": 2.3777,
+      "actualSpotExVat": 2.34507887575,
+      "errorOre": 3.26,
+      "rawForecastSpotExVat": 2.2577
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T15:00",
+      "forecastSpotExVat": 2.1333,
+      "actualSpotExVat": 2.34507887575,
+      "errorOre": 21.18,
+      "rawForecastSpotExVat": 2.0133
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T15:00",
+      "forecastSpotExVat": 2.3094,
+      "actualSpotExVat": 2.34507887575,
+      "errorOre": 3.57,
+      "rawForecastSpotExVat": 2.1894
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T16:00",
+      "forecastSpotExVat": 2.1095,
+      "actualSpotExVat": 1.83804439275,
+      "errorOre": 27.15,
+      "rawForecastSpotExVat": 1.9895
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T16:00",
+      "forecastSpotExVat": 1.8078,
+      "actualSpotExVat": 1.83804439275,
+      "errorOre": 3.02,
+      "rawForecastSpotExVat": 1.6878
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T16:00",
+      "forecastSpotExVat": 2.2689,
+      "actualSpotExVat": 1.83804439275,
+      "errorOre": 43.09,
+      "rawForecastSpotExVat": 2.1489
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T16:00",
+      "forecastSpotExVat": 2.435,
+      "actualSpotExVat": 2.45552150525,
+      "errorOre": 2.05,
+      "rawForecastSpotExVat": 2.315
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T16:00",
+      "forecastSpotExVat": 2.0688,
+      "actualSpotExVat": 2.45552150525,
+      "errorOre": 38.67,
+      "rawForecastSpotExVat": 1.9488
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T16:00",
+      "forecastSpotExVat": 2.2551,
+      "actualSpotExVat": 2.45552150525,
+      "errorOre": 20.04,
+      "rawForecastSpotExVat": 2.1351
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T17:00",
+      "forecastSpotExVat": 2.0509,
+      "actualSpotExVat": 1.8528049372500002,
+      "errorOre": 19.81,
+      "rawForecastSpotExVat": 1.9309
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T17:00",
+      "forecastSpotExVat": 1.8708,
+      "actualSpotExVat": 1.8528049372500002,
+      "errorOre": 1.8,
+      "rawForecastSpotExVat": 1.7508
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T17:00",
+      "forecastSpotExVat": 2.3051,
+      "actualSpotExVat": 1.8528049372500002,
+      "errorOre": 45.23,
+      "rawForecastSpotExVat": 2.1851
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T17:00",
+      "forecastSpotExVat": 2.3615,
+      "actualSpotExVat": 2.4752894735,
+      "errorOre": 11.38,
+      "rawForecastSpotExVat": 2.2415
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T17:00",
+      "forecastSpotExVat": 1.9246,
+      "actualSpotExVat": 2.4752894735,
+      "errorOre": 55.07,
+      "rawForecastSpotExVat": 1.8046
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T17:00",
+      "forecastSpotExVat": 2.246,
+      "actualSpotExVat": 2.4752894735,
+      "errorOre": 22.93,
+      "rawForecastSpotExVat": 2.126
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T18:00",
+      "forecastSpotExVat": 1.9667,
+      "actualSpotExVat": 1.8258248765,
+      "errorOre": 14.09,
+      "rawForecastSpotExVat": 1.8467
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T18:00",
+      "forecastSpotExVat": 1.8484,
+      "actualSpotExVat": 1.8258248765,
+      "errorOre": 2.26,
+      "rawForecastSpotExVat": 1.7284
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T18:00",
+      "forecastSpotExVat": 2.3023,
+      "actualSpotExVat": 1.8258248765,
+      "errorOre": 47.65,
+      "rawForecastSpotExVat": 2.1823
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T18:00",
+      "forecastSpotExVat": 2.3588,
+      "actualSpotExVat": 2.1431956327500004,
+      "errorOre": 21.56,
+      "rawForecastSpotExVat": 2.2388
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T18:00",
+      "forecastSpotExVat": 1.8327,
+      "actualSpotExVat": 2.1431956327500004,
+      "errorOre": 31.05,
+      "rawForecastSpotExVat": 1.7127
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T18:00",
+      "forecastSpotExVat": 2.223,
+      "actualSpotExVat": 2.1431956327500004,
+      "errorOre": 7.98,
+      "rawForecastSpotExVat": 2.103
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T19:00",
+      "forecastSpotExVat": 1.8802,
+      "actualSpotExVat": 1.7434087037500001,
+      "errorOre": 13.68,
+      "rawForecastSpotExVat": 1.7602
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T19:00",
+      "forecastSpotExVat": 1.7671,
+      "actualSpotExVat": 1.7434087037500001,
+      "errorOre": 2.37,
+      "rawForecastSpotExVat": 1.6471
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T19:00",
+      "forecastSpotExVat": 2.2143,
+      "actualSpotExVat": 1.7434087037500001,
+      "errorOre": 47.09,
+      "rawForecastSpotExVat": 2.0943
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-26T19:42:38.990Z",
+      "target": "2026-11-30T19:00",
+      "forecastSpotExVat": 2.3114,
+      "actualSpotExVat": 1.9634157475000003,
+      "errorOre": 34.8,
+      "rawForecastSpotExVat": 2.1914
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T19:00",
+      "forecastSpotExVat": 1.7929,
+      "actualSpotExVat": 1.9634157475000003,
+      "errorOre": 17.05,
+      "rawForecastSpotExVat": 1.6729
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T19:00",
+      "forecastSpotExVat": 2.1119,
+      "actualSpotExVat": 1.9634157475000003,
+      "errorOre": 14.85,
+      "rawForecastSpotExVat": 1.9919
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T20:00",
+      "forecastSpotExVat": 1.6759,
+      "actualSpotExVat": 1.6114231635,
+      "errorOre": 6.45,
+      "rawForecastSpotExVat": 1.5559
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T20:00",
+      "forecastSpotExVat": 2.1091,
+      "actualSpotExVat": 1.6114231635,
+      "errorOre": 49.77,
+      "rawForecastSpotExVat": 1.9891
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T20:00",
+      "forecastSpotExVat": 1.6886,
+      "actualSpotExVat": 1.640514526,
+      "errorOre": 4.81,
+      "rawForecastSpotExVat": 1.5686
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T20:00",
+      "forecastSpotExVat": 2.0263,
+      "actualSpotExVat": 1.640514526,
+      "errorOre": 38.58,
+      "rawForecastSpotExVat": 1.9063
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T21:00",
+      "forecastSpotExVat": 1.5825,
+      "actualSpotExVat": 1.46777867,
+      "errorOre": 11.47,
+      "rawForecastSpotExVat": 1.4625
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T21:00",
+      "forecastSpotExVat": 1.9117,
+      "actualSpotExVat": 1.46777867,
+      "errorOre": 44.39,
+      "rawForecastSpotExVat": 1.7917
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T21:00",
+      "forecastSpotExVat": 1.5953,
+      "actualSpotExVat": 1.494142089,
+      "errorOre": 10.12,
+      "rawForecastSpotExVat": 1.4753
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T21:00",
+      "forecastSpotExVat": 1.9722,
+      "actualSpotExVat": 1.494142089,
+      "errorOre": 47.81,
+      "rawForecastSpotExVat": 1.8522
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T22:00",
+      "forecastSpotExVat": 1.4912,
+      "actualSpotExVat": 1.34918970375,
+      "errorOre": 14.2,
+      "rawForecastSpotExVat": 1.3712
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T22:00",
+      "forecastSpotExVat": 1.8174,
+      "actualSpotExVat": 1.34918970375,
+      "errorOre": 46.82,
+      "rawForecastSpotExVat": 1.6974
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T22:00",
+      "forecastSpotExVat": 1.5749,
+      "actualSpotExVat": 1.3242088410000001,
+      "errorOre": 25.07,
+      "rawForecastSpotExVat": 1.4549
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T22:00",
+      "forecastSpotExVat": 1.7895,
+      "actualSpotExVat": 1.3242088410000001,
+      "errorOre": 46.53,
+      "rawForecastSpotExVat": 1.6695
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T23:00",
+      "forecastSpotExVat": 1.3707,
+      "actualSpotExVat": 1.25937452875,
+      "errorOre": 11.13,
+      "rawForecastSpotExVat": 1.2507
+    },
+    {
+      "area": "DK1",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T23:00",
+      "forecastSpotExVat": 1.6361,
+      "actualSpotExVat": 1.25937452875,
+      "errorOre": 37.67,
+      "rawForecastSpotExVat": 1.5161
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-27T19:31:21.025Z",
+      "target": "2026-11-30T23:00",
+      "forecastSpotExVat": 1.4373,
+      "actualSpotExVat": 1.2359257895,
+      "errorOre": 20.14,
+      "rawForecastSpotExVat": 1.3173
+    },
+    {
+      "area": "DK2",
+      "issuedAt": "2026-11-28T18:17:14.111Z",
+      "target": "2026-11-30T23:00",
+      "forecastSpotExVat": 1.5796,
+      "actualSpotExVat": 1.2359257895,
+      "errorOre": 34.37,
+      "rawForecastSpotExVat": 1.4596
     }
   ]
 }
