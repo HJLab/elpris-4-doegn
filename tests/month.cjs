@@ -50,3 +50,5 @@ console.log("Månedsgennemsnit bestået.");
 require("./energinet.cjs");
 // v30: Clever-satsen testes her, så GitHub Actions kører den uden ændring af workflow-filen.
 require("./clever.cjs");
+// v31: forklaringen til Clever-bjælken.
+require("./clever-forklaring.cjs");
