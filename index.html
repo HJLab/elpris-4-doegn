@@ -34,6 +34,8 @@
     @keyframes month-alarm { 0% { background: #ff1f3d; border-color: #ff1f3d; } 50% { background: var(--red-bg); border-color: rgba(255, 107, 122, .75); } }
     .month-average.level-alarm strong { animation: month-alarm-text .7s steps(1, end) infinite; }
     @keyframes month-alarm-text { 0% { color: #fff; } 50% { color: var(--red); } }
+    /* v30: Clever-sats for måneden indtil nu – samme bjælke, tæt under månedens gennemsnit */
+    .clever-bar { margin-top: -14px; }
   </style>
 </head>
 <body>
@@ -41,7 +43,7 @@
     <div>
       <p id="profileSummary" class="eyebrow">DK2 · Østdanmark · Radius · Modstrøm</p>
       <h1>Elpris – næste 4 dage</h1>
-      <span class="app-version">Version v29</span>
+      <span class="app-version">Version v30</span>
     </div>
     <div class="top-actions">
       <button id="settingsButton" class="secondary-button" type="button">Indstillinger</button>
@@ -56,6 +58,14 @@
         <span id="monthAverageNote" class="summary-note">Henter månedens priser…</span>
       </div>
       <strong id="monthAveragePrice">–</strong>
+    </section>
+
+    <section id="cleverBar" class="month-average clever-bar" hidden aria-live="polite">
+      <div class="month-average-text">
+        <span id="cleverBarLabel" class="summary-label">Clever-sats indtil nu</span>
+        <span id="cleverBarNote" class="summary-note">Henter…</span>
+      </div>
+      <strong id="cleverBarPrice">–</strong>
     </section>
 
     <section id="statusPanel" class="status-panel" aria-live="polite">
@@ -335,5 +345,6 @@
 
   <script src="calibration.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="clever.js" defer></script>
 </body>
 </html>
