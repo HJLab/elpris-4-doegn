@@ -1,0 +1,151 @@
+"use strict";
+// v30: Clever-sats for den igangværende måned – bjælken under månedens gennemsnit.
+// Selvstændig fil: bruger ingen af appens beregninger, indstillinger eller logs og ændrer dem ikke.
+// Clever One Business: sats = (gns. spot ekskl. moms i Clevers timer + nettarif + systemtarif) × 1,25 + elafgiftsrefusion.
+// Kontrolleret mod november 2026: gennemsnittet af DK1 og DK2 kl. 00–06 giver spot 1,463 og satsen 2,090 kr./kWh – præcis Clevers tal.
+(function () {
+  const CLEVER = Object.freeze({ net: 0.091, system: 0.115, refund: 0.004 });
+  const hasDocument = typeof document !== "undefined";
+  const fmtPrice = new Intl.NumberFormat("da-DK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmtMonth = new Intl.DateTimeFormat("da-DK", { month: "long" });
+
+  function startOfDay(date) { return new Date(date.getFullYear(), date.getMonth(), date.getDate()); }
+  function startOfMonth(date) { return new Date(date.getFullYear(), date.getMonth(), 1); }
+  function pad(value) { return String(value).padStart(2, "0"); }
+  function mean(values) { return values.reduce((a, b) => a + b, 0) / values.length; }
+
+  // Business: kl. 00–06 hele året samt kl. 11–17 i april–september.
+  function cleverHourApplies(date) {
+    const hour = date.getHours();
+    if (hour < 6) return true;
+    const summer = date.getMonth() >= 3 && date.getMonth() <= 8;
+    return summer && hour >= 11 && hour < 17;
+  }
+
+  function round3(value) { return Math.round((value + Number.EPSILON) * 1000) / 1000; }
+
+  // Clevers opstilling: hver linje afrundes til 3 decimaler og lægges sammen.
+  function cleverRate(spotExVat, config = CLEVER) {
+    if (!Number.isFinite(spotExVat)) return null;
+    const spot = round3(spotExVat);
+    const vat = round3((spot + config.net + config.system) * 0.25);
+    return { spot, vat, rate: round3(spot + config.net + config.system + vat + config.refund) };
+  }
+
+  // Gennemsnitlig spot i Clevers timer fra den 1. til og med i går (gennemsnit af DK1 og DK2).
+  // Den 1. i måneden findes ingen afsluttede døgn; så bruges dagens allerede offentliggjorte timer.
+  // Kun timer, der findes for begge områder, tæller med, så et manglende døgn i ét område ikke skævvrider tallet.
+  function cleverMonthToDate(hoursByArea, now = new Date()) {
+    const monthStart = startOfMonth(now);
+    const today = startOfDay(now);
+    const firstDay = today.getTime() === monthStart.getTime();
+    const end = firstDay ? new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1) : today;
+    const dk1 = hoursByArea.DK1 || new Map();
+    const dk2 = hoursByArea.DK2 || new Map();
+    const values = [];
+    for (const [key, item] of dk1) {
+      const other = dk2.get(key);
+      if (!other || item.date < monthStart || item.date >= end || !cleverHourApplies(item.date)) continue;
+      if (!Number.isFinite(item.spotExVat) || !Number.isFinite(other.spotExVat)) continue;
+      values.push((item.spotExVat + other.spotExVat) / 2);
+    }
+    let expectedHours = 0;
+    for (let t = monthStart.getTime(); t < end.getTime(); t += 3600000) if (cleverHourApplies(new Date(t))) expectedHours += 1;
+    const lastDay = firstDay ? today : new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+    if (!values.length) return { spot: null, hours: 0, expectedHours, lastDay: null };
+    return { spot: mean(values), hours: values.length, expectedHours, lastDay };
+  }
+
+  // Et døgns officielle spotpriser (kr./kWh ekskl. moms) fra elprisenligenu.dk som 24 timeværdier.
+  // Kvartersrækker samles til timer. Dage uden offentliggjorte priser giver null.
+  function rowsToHours(rows) {
+    if (!Array.isArray(rows)) return null;
+    const buckets = Array.from({ length: 24 }, () => []);
+    for (const row of rows) {
+      const price = Number(row && row.DKK_per_kWh);
+      const hour = typeof (row && row.time_start) === "string" ? Number(row.time_start.slice(11, 13)) : NaN;
+      if (Number.isFinite(price) && Number.isInteger(hour) && hour >= 0 && hour < 24) buckets[hour].push(price);
+    }
+    const values = buckets.map((bucket) => bucket.length ? mean(bucket) : null);
+    return values.some((v) => v !== null) ? values : null;
+  }
+
+  async function fetchDay(area, date) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    try {
+      const url = `https://www.elprisenligenu.dk/api/v1/prices/${date.getFullYear()}/${pad(date.getMonth() + 1)}-${pad(date.getDate())}_${area}.json`;
+      const response = await fetch(url, { headers: { Accept: "application/json" }, cache: "no-store", signal: controller.signal });
+      if (!response.ok) return null;
+      return rowsToHours(await response.json());
+    } catch { return null; } finally { clearTimeout(timeout); }
+  }
+
+  // Henter månedens timepriser for DK1 og DK2. Hentede døgn gemmes lokalt og hentes ikke igen.
+  async function fetchCleverMonth(now = new Date()) {
+    const key = `elpris-clever-hours-${now.getFullYear()}-${pad(now.getMonth() + 1)}-v1`;
+    let cache = {};
+    try { cache = JSON.parse(localStorage.getItem(key)) || {}; } catch { cache = {}; }
+    const today = startOfDay(now);
+    const jobs = [];
+    for (const area of ["DK1", "DK2"]) {
+      if (!cache[area] || typeof cache[area] !== "object") cache[area] = {};
+      for (let date = startOfMonth(now); date <= today; date = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1)) {
+        const stored = cache[area][date.getDate()];
+        if (Array.isArray(stored) && stored.filter((v) => Number.isFinite(v)).length >= 23) continue;
+        jobs.push({ area, date });
+      }
+    }
+    for (let i = 0; i < jobs.length; i += 12) {
+      await Promise.all(jobs.slice(i, i + 12).map(async (job) => {
+        const values = await fetchDay(job.area, job.date);
+        if (values) cache[job.area][job.date.getDate()] = values;
+      }));
+    }
+    try { localStorage.setItem(key, JSON.stringify(cache)); } catch { /* lagring er valgfri */ }
+    const result = { DK1: new Map(), DK2: new Map() };
+    for (const area of ["DK1", "DK2"]) {
+      for (const [day, stored] of Object.entries(cache[area])) {
+        if (!Array.isArray(stored)) continue;
+        stored.forEach((spotExVat, hour) => {
+          if (!Number.isFinite(spotExVat)) return;
+          result[area].set(`${day}-${hour}`, { date: new Date(now.getFullYear(), now.getMonth(), Number(day), hour), spotExVat });
+        });
+      }
+    }
+    return result;
+  }
+
+  async function renderCleverBar() {
+    const bar = document.getElementById("cleverBar");
+    if (!bar) return;
+    const now = new Date();
+    const monthName = fmtMonth.format(now);
+    const toDate = cleverMonthToDate(await fetchCleverMonth(now), now);
+    const calc = cleverRate(toDate.spot);
+    document.getElementById("cleverBarLabel").textContent = `Clever-sats ${monthName} indtil nu`;
+    bar.hidden = false;
+    if (!calc) {
+      document.getElementById("cleverBarPrice").textContent = "–";
+      document.getElementById("cleverBarNote").textContent = "Priserne kunne ikke hentes lige nu.";
+      return;
+    }
+    const last = toDate.lastDay.getDate();
+    // Ved skift til vintertid tælles den dobbelte time kun én gang, derfor tolereres én time.
+    const incomplete = toDate.hours < toDate.expectedHours - 1;
+    document.getElementById("cleverBarPrice").textContent = `${fmtPrice.format(calc.rate)} kr./kWh`;
+    document.getElementById("cleverBarNote").textContent = `${last > 1 ? `1.–${last}.` : "1."} ${monthName} · skøn · Clevers timer`
+      + (incomplete ? " · nogle timer mangler" : "");
+  }
+
+  if (hasDocument && document.getElementById("cleverBar")) {
+    renderCleverBar();
+    const refresh = document.getElementById("refreshButton");
+    if (refresh) refresh.addEventListener("click", () => renderCleverBar());
+    setInterval(renderCleverBar, 60 * 60 * 1000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) renderCleverBar(); });
+  }
+
+  // Eksporteres kun for de automatiske, lokale kontroller.
+  if (typeof module !== "undefined" && module.exports) module.exports = { cleverHourApplies, cleverRate, cleverMonthToDate, rowsToHours };
+})();

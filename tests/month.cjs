@@ -48,3 +48,5 @@ const { DEFAULT_SETTINGS, normalizeSettings, totalPrice } = require("../app.js")
 console.log("Månedsgennemsnit bestået.");
 // v29: Energinets datostyrede tarif testes her, så GitHub Actions kører den uden ændring af workflow-filen.
 require("./energinet.cjs");
+// v30: Clever-satsen testes her, så GitHub Actions kører den uden ændring af workflow-filen.
+require("./clever.cjs");
