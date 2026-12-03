@@ -1,6 +1,7 @@
 "use strict";
 // v30: Clever-sats for den igangværende måned – bjælken under månedens gennemsnit.
 // v31: hold fingeren på bjælken (eller højreklik) for en kort forklaring af beregningen.
+// v32: ekstra bjælke med satsen for Clever One Business Premium (hele døgnet) til sammenligning.
 // Selvstændig fil: bruger ingen af appens beregninger, indstillinger eller logs og ændrer dem ikke.
 // Clever One Business: sats = (gns. spot ekskl. moms i Clevers timer + nettarif + systemtarif) × 1,25 + elafgiftsrefusion.
 // Kontrolleret mod november 2026: gennemsnittet af DK1 og DK2 kl. 00–06 giver spot 1,463 og satsen 2,090 kr./kWh – præcis Clevers tal.
@@ -15,8 +16,9 @@
   function pad(value) { return String(value).padStart(2, "0"); }
   function mean(values) { return values.reduce((a, b) => a + b, 0) / values.length; }
 
-  // Business: kl. 00–06 hele året samt kl. 11–17 i april–september.
-  function cleverHourApplies(date) {
+  // Business: kl. 00–06 hele året samt kl. 11–17 i april–september. Premium: alle døgnets timer.
+  function cleverHourApplies(date, plan = "business") {
+    if (plan === "premium") return true;
     const hour = date.getHours();
     if (hour < 6) return true;
     const summer = date.getMonth() >= 3 && date.getMonth() <= 8;
@@ -36,7 +38,7 @@
   // Gennemsnitlig spot i Clevers timer fra den 1. til og med i går (gennemsnit af DK1 og DK2).
   // Den 1. i måneden findes ingen afsluttede døgn; så bruges dagens allerede offentliggjorte timer.
   // Kun timer, der findes for begge områder, tæller med, så et manglende døgn i ét område ikke skævvrider tallet.
-  function cleverMonthToDate(hoursByArea, now = new Date()) {
+  function cleverMonthToDate(hoursByArea, now = new Date(), plan = "business") {
     const monthStart = startOfMonth(now);
     const today = startOfDay(now);
     const firstDay = today.getTime() === monthStart.getTime();
@@ -46,12 +48,12 @@
     const values = [];
     for (const [key, item] of dk1) {
       const other = dk2.get(key);
-      if (!other || item.date < monthStart || item.date >= end || !cleverHourApplies(item.date)) continue;
+      if (!other || item.date < monthStart || item.date >= end || !cleverHourApplies(item.date, plan)) continue;
       if (!Number.isFinite(item.spotExVat) || !Number.isFinite(other.spotExVat)) continue;
       values.push((item.spotExVat + other.spotExVat) / 2);
     }
     let expectedHours = 0;
-    for (let t = monthStart.getTime(); t < end.getTime(); t += 3600000) if (cleverHourApplies(new Date(t))) expectedHours += 1;
+    for (let t = monthStart.getTime(); t < end.getTime(); t += 3600000) if (cleverHourApplies(new Date(t), plan)) expectedHours += 1;
     const lastDay = firstDay ? today : new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
     if (!values.length) return { spot: null, hours: 0, expectedHours, lastDay: null };
     return { spot: mean(values), hours: values.length, expectedHours, lastDay };
@@ -121,13 +123,13 @@
   function rateInOre(rate) { return Math.round(rate * 100 + 1e-6); }
 
   // Kort forklaring til boksen, der åbnes ved langt tryk på bjælken.
-  function explanationLines(rate, now = new Date()) {
+  function explanationLines(rate, now = new Date(), premiumRate = null) {
     const monthName = fmtMonth.format(now);
     const summer = now.getMonth() >= 3 && now.getMonth() <= 8;
     const hours = summer ? "kl. 00–06 og kl. 11–17" : "om natten kl. 00–06";
     const lines = {
       intro: `Clever betaler dig et fast beløb for hver kWh, du lader hjemme. Beløbet er gennemsnitsprisen på strøm ${hours} for hele måneden, inkl. afgifter og moms.`,
-      rate: null, example: null,
+      rate: null, example: null, premium: null,
       note: "Tallet er et skøn og ændrer sig hver dag. Clever oplyser den endelige sats i starten af næste måned."
     };
     if (Number.isFinite(rate)) {
@@ -137,10 +139,16 @@
     } else {
       lines.example = "Du får: ladede kWh × satsen.";
     }
+    if (Number.isFinite(premiumRate)) {
+      const premiumOre = rateInOre(premiumRate);
+      lines.premium = `Med Clever One Business Premium regnes gennemsnittet over hele døgnet: ${fmtPrice.format(premiumOre / 100)} kr. pr. kWh`
+        + (Number.isFinite(rate) ? `, altså ${(premiumOre - rateInOre(rate)).toLocaleString("da-DK")} kr. mere pr. 100 kWh.` : ".");
+    }
     return lines;
   }
 
   let currentRate = null;
+  let currentPremiumRate = null;
 
   function showExplanation() {
     let dialog = document.getElementById("cleverDialog");
@@ -152,7 +160,7 @@
       dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
       document.body.append(dialog);
     }
-    const lines = explanationLines(currentRate);
+    const lines = explanationLines(currentRate, new Date(), currentPremiumRate);
     const body = document.createElement("div");
     body.className = "calculation-dialog-body";
     const add = (tag, className, text, id) => {
@@ -167,6 +175,7 @@
     add("p", "calculation-lead", lines.intro);
     if (lines.rate) add("p", "clever-dialog-rate", lines.rate);
     add("p", "calculation-lead", lines.example);
+    if (lines.premium) add("p", "calculation-lead", lines.premium);
     add("p", "calculation-note", lines.note);
     const actions = document.createElement("div");
     actions.className = "dialog-actions";
@@ -206,16 +215,59 @@
     bar.style.touchAction = "manipulation";
   }
 
+  // Bjælken med Premium-satsen oprettes her som en kopi af Clever-bjælken og placeres lige under den.
+  function premiumBarElements(bar) {
+    let premium = document.getElementById("cleverPremiumBar");
+    if (!premium) {
+      premium = document.createElement("section");
+      premium.id = "cleverPremiumBar";
+      premium.className = bar.className;
+      premium.hidden = true;
+      const text = document.createElement("div");
+      text.className = "month-average-text";
+      const label = document.createElement("span");
+      label.id = "cleverPremiumLabel";
+      label.className = "summary-label";
+      const note = document.createElement("span");
+      note.id = "cleverPremiumNote";
+      note.className = "summary-note";
+      text.append(label, note);
+      const price = document.createElement("strong");
+      price.id = "cleverPremiumPrice";
+      premium.append(text, price);
+      bar.insertAdjacentElement("afterend", premium);
+      enableLongPress(premium);
+    }
+    return premium;
+  }
+
+  function renderPremiumBar(bar, hoursByArea, now, monthName) {
+    const premium = premiumBarElements(bar);
+    const toDate = cleverMonthToDate(hoursByArea, now, "premium");
+    const calc = cleverRate(toDate.spot);
+    currentPremiumRate = calc ? calc.rate : null;
+    premium.hidden = !calc;
+    if (!calc) return;
+    const last = toDate.lastDay.getDate();
+    const incomplete = toDate.hours < toDate.expectedHours - 1;
+    document.getElementById("cleverPremiumLabel").textContent = `Clever Premium ${monthName} indtil nu`;
+    document.getElementById("cleverPremiumPrice").textContent = `${fmtPrice.format(rateInOre(calc.rate) / 100)} kr./kWh`;
+    document.getElementById("cleverPremiumNote").textContent = `${last > 1 ? `1.–${last}.` : "1."} ${monthName} · skøn · hele døgnet`
+      + (incomplete ? " · nogle timer mangler" : "");
+  }
+
   async function renderCleverBar() {
     const bar = document.getElementById("cleverBar");
     if (!bar) return;
     const now = new Date();
     const monthName = fmtMonth.format(now);
-    const toDate = cleverMonthToDate(await fetchCleverMonth(now), now);
+    const hoursByArea = await fetchCleverMonth(now);
+    const toDate = cleverMonthToDate(hoursByArea, now);
     const calc = cleverRate(toDate.spot);
     document.getElementById("cleverBarLabel").textContent = `Clever-sats ${monthName} indtil nu`;
     bar.hidden = false;
     currentRate = calc ? calc.rate : null;
+    renderPremiumBar(bar, hoursByArea, now, monthName);
     if (!calc) {
       document.getElementById("cleverBarPrice").textContent = "–";
       document.getElementById("cleverBarNote").textContent = "Priserne kunne ikke hentes lige nu.";
@@ -225,7 +277,7 @@
     // Ved skift til vintertid tælles den dobbelte time kun én gang, derfor tolereres én time.
     const incomplete = toDate.hours < toDate.expectedHours - 1;
     document.getElementById("cleverBarPrice").textContent = `${fmtPrice.format(rateInOre(calc.rate) / 100)} kr./kWh`;
-    document.getElementById("cleverBarNote").textContent = `${last > 1 ? `1.–${last}.` : "1."} ${monthName} · skøn · Clevers timer`
+    document.getElementById("cleverBarNote").textContent = `${last > 1 ? `1.–${last}.` : "1."} ${monthName} · skøn · ${now.getMonth() >= 3 && now.getMonth() <= 8 ? "kl. 00–06 og 11–17" : "kl. 00–06"}`
       + (incomplete ? " · nogle timer mangler" : "");
   }
 
