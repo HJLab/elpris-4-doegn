@@ -52,3 +52,5 @@ require("./energinet.cjs");
 require("./clever.cjs");
 // v31: forklaringen til Clever-bjælken.
 require("./clever-forklaring.cjs");
+// v32: Premium-satsen (hele døgnet).
+require("./clever-premium.cjs");
