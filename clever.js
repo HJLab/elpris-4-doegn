@@ -2,6 +2,7 @@
 // v30: Clever-sats for den igangværende måned – bjælken under månedens gennemsnit.
 // v31: hold fingeren på bjælken (eller højreklik) for en kort forklaring af beregningen.
 // v32: ekstra bjælke med satsen for Clever One Business Premium (hele døgnet) til sammenligning.
+// v33: hver bjælke har sin egen forklaring, og forklaringen viser trin for trin, hvordan Clever regner.
 // Selvstændig fil: bruger ingen af appens beregninger, indstillinger eller logs og ændrer dem ikke.
 // Clever One Business: sats = (gns. spot ekskl. moms i Clevers timer + nettarif + systemtarif) × 1,25 + elafgiftsrefusion.
 // Kontrolleret mod november 2026: gennemsnittet af DK1 og DK2 kl. 00–06 giver spot 1,463 og satsen 2,090 kr./kWh – præcis Clevers tal.
@@ -122,27 +123,34 @@
   // Satsen i hele øre, så bjælken og forklaringen altid viser samme tal.
   function rateInOre(rate) { return Math.round(rate * 100 + 1e-6); }
 
-  // Kort forklaring til boksen, der åbnes ved langt tryk på bjælken.
-  function explanationLines(rate, now = new Date(), premiumRate = null) {
+  // Kort forklaring til boksen, der åbnes ved langt tryk på en bjælke.
+  // plan: "business" (kl. 00–06, om sommeren også 11–17) eller "premium" (hele døgnet).
+  // businessRate bruges kun i Premium-boksen til at vise forskellen pr. 100 kWh.
+  function explanationLines(plan, rate, now = new Date(), businessRate = null) {
+    const premium = plan === "premium";
     const monthName = fmtMonth.format(now);
     const summer = now.getMonth() >= 3 && now.getMonth() <= 8;
-    const hours = summer ? "kl. 00–06 og kl. 11–17" : "om natten kl. 00–06";
+    const hours = premium ? "i hele døgnet" : summer ? "kl. 00–06 og kl. 11–17" : "om natten kl. 00–06";
     const lines = {
-      intro: `Clever betaler dig et fast beløb for hver kWh, du lader hjemme. Beløbet er gennemsnitsprisen på strøm ${hours} for hele måneden, inkl. afgifter og moms.`,
-      rate: null, example: null, premium: null,
+      title: premium ? "Sådan regnes Clever Premium-satsen" : "Sådan regnes Clever-satsen",
+      stepsTitle: "Sådan regner Clever:",
+      steps: [
+        `De tager strømprisen for hver time ${hours} og finder gennemsnittet for måneden. Prisen er et gennemsnit af Øst- og Vestdanmark.`,
+        "De lægger transport af strømmen og afgift til.",
+        "De lægger 25 % moms oveni."
+      ],
+      rate: null,
+      example: "Du får: ladede kWh × satsen.",
       note: "Tallet er et skøn og ændrer sig hver dag. Clever oplyser den endelige sats i starten af næste måned."
     };
     if (Number.isFinite(rate)) {
       const ore = rateInOre(rate);
       lines.rate = `${monthName.charAt(0).toUpperCase()}${monthName.slice(1)} indtil nu: ${fmtPrice.format(ore / 100)} kr. pr. kWh`;
       lines.example = `Du får: ladede kWh × satsen. Lader du fx 100 kWh, får du ${ore.toLocaleString("da-DK")} kr.`;
-    } else {
-      lines.example = "Du får: ladede kWh × satsen.";
-    }
-    if (Number.isFinite(premiumRate)) {
-      const premiumOre = rateInOre(premiumRate);
-      lines.premium = `Med Clever One Business Premium regnes gennemsnittet over hele døgnet: ${fmtPrice.format(premiumOre / 100)} kr. pr. kWh`
-        + (Number.isFinite(rate) ? `, altså ${(premiumOre - rateInOre(rate)).toLocaleString("da-DK")} kr. mere pr. 100 kWh.` : ".");
+      if (premium && Number.isFinite(businessRate)) {
+        const diff = ore - rateInOre(businessRate);
+        if (diff > 0) lines.example += ` Det er ${diff.toLocaleString("da-DK")} kr. mere end med Clever One Business.`;
+      }
     }
     return lines;
   }
@@ -150,7 +158,7 @@
   let currentRate = null;
   let currentPremiumRate = null;
 
-  function showExplanation() {
+  function showExplanation(plan = "business") {
     let dialog = document.getElementById("cleverDialog");
     if (!dialog) {
       dialog = document.createElement("dialog");
@@ -160,7 +168,9 @@
       dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
       document.body.append(dialog);
     }
-    const lines = explanationLines(currentRate, new Date(), currentPremiumRate);
+    const lines = plan === "premium"
+      ? explanationLines("premium", currentPremiumRate, new Date(), currentRate)
+      : explanationLines("business", currentRate, new Date());
     const body = document.createElement("div");
     body.className = "calculation-dialog-body";
     const add = (tag, className, text, id) => {
@@ -171,11 +181,18 @@
       body.append(el);
       return el;
     };
-    add("h2", "", "Sådan regnes Clever-satsen", "cleverDialogTitle");
-    add("p", "calculation-lead", lines.intro);
+    add("h2", "", lines.title, "cleverDialogTitle");
+    add("p", "clever-steps-title", lines.stepsTitle);
+    const steps = document.createElement("ol");
+    steps.className = "clever-steps";
+    for (const text of lines.steps) {
+      const item = document.createElement("li");
+      item.textContent = text;
+      steps.append(item);
+    }
+    body.append(steps);
     if (lines.rate) add("p", "clever-dialog-rate", lines.rate);
     add("p", "calculation-lead", lines.example);
-    if (lines.premium) add("p", "calculation-lead", lines.premium);
     add("p", "calculation-note", lines.note);
     const actions = document.createElement("div");
     actions.className = "dialog-actions";
@@ -193,7 +210,7 @@
   }
 
   // Langt tryk (ca. et halvt sekund) eller højreklik på bjælken åbner forklaringen.
-  function enableLongPress(bar) {
+  function enableLongPress(bar, plan = "business") {
     let timer = null;
     let startX = 0;
     let startY = 0;
@@ -202,13 +219,13 @@
       if (event.button) return;
       startX = event.clientX; startY = event.clientY;
       cancel();
-      timer = setTimeout(() => { timer = null; showExplanation(); }, 500);
+      timer = setTimeout(() => { timer = null; showExplanation(plan); }, 500);
     });
     bar.addEventListener("pointermove", (event) => {
       if (Math.abs(event.clientX - startX) > 10 || Math.abs(event.clientY - startY) > 10) cancel();
     });
     ["pointerup", "pointerleave", "pointercancel"].forEach((type) => bar.addEventListener(type, cancel));
-    bar.addEventListener("contextmenu", (event) => { event.preventDefault(); cancel(); showExplanation(); });
+    bar.addEventListener("contextmenu", (event) => { event.preventDefault(); cancel(); showExplanation(plan); });
     bar.style.userSelect = "none";
     bar.style.webkitUserSelect = "none";
     bar.style.webkitTouchCallout = "none";
@@ -236,7 +253,7 @@
       price.id = "cleverPremiumPrice";
       premium.append(text, price);
       bar.insertAdjacentElement("afterend", premium);
-      enableLongPress(premium);
+      enableLongPress(premium, "premium");
     }
     return premium;
   }

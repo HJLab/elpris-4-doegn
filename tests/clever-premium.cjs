@@ -20,10 +20,20 @@ const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
   assert.equal(premium.hours, 48); assert.equal(premium.expectedHours, 48); assert.equal(premium.lastDay.getDate(), 2);
   assert.ok(cleverRate(premium.spot).rate > cleverRate(business.spot).rate);
 }
-// Forklaringen nævner Premium med forskellen pr. 100 kWh.
+// v33: Premium-bjælken har sin egen forklaring: hele døgnet, egen sats og forskellen til Business.
 {
-  const lines = explanationLines(1.725, new Date(2026, 11, 3), 2.05);
-  assert.equal(lines.premium, "Med Clever One Business Premium regnes gennemsnittet over hele døgnet: 2,05 kr. pr. kWh, altså 32 kr. mere pr. 100 kWh.");
-  assert.equal(explanationLines(1.725, new Date(2026, 11, 3)).premium, null);
+  const p = explanationLines("premium", 2.14, new Date(2026, 11, 3), 1.72);
+  assert.equal(p.title, "Sådan regnes Clever Premium-satsen");
+  assert.ok(p.steps[0].includes("i hele døgnet"));
+  assert.ok(!p.steps[0].includes("00–06"));
+  assert.equal(p.rate, "December indtil nu: 2,14 kr. pr. kWh");
+  assert.equal(p.example, "Du får: ladede kWh × satsen. Lader du fx 100 kWh, får du 214 kr. Det er 42 kr. mere end med Clever One Business.");
+  // Om sommeren er Premium stadig hele døgnet.
+  assert.ok(explanationLines("premium", 2, new Date(2026, 6, 10)).steps[0].includes("i hele døgnet"));
+  // Uden Business-sats (eller hvis Premium ikke er højere) vises ingen sammenligning.
+  assert.equal(explanationLines("premium", 2.14, new Date(2026, 11, 3)).example, "Du får: ladede kWh × satsen. Lader du fx 100 kWh, får du 214 kr.");
+  assert.equal(explanationLines("premium", 1.5, new Date(2026, 11, 3), 1.72).example, "Du får: ladede kWh × satsen. Lader du fx 100 kWh, får du 150 kr.");
+  // Business-boksen nævner ikke Premium.
+  assert.ok(!JSON.stringify(explanationLines("business", 1.72, new Date(2026, 11, 3))).includes("Premium"));
 }
 console.log("Clever Premium bestået.");

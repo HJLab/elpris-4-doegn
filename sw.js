@@ -1,4 +1,4 @@
-const CACHE = "elpris-shell-v38";
+const CACHE = "elpris-shell-v39";
 const FILES = ["./", "index.html", "styles.css", "calibration.js", "app.js", "clever.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {
