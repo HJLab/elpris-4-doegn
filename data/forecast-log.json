@@ -41968,6 +41968,738 @@
           "rawForecastSpotExVat": 1.9619
         }
       ]
+    },
+    {
+      "area": "DK1",
+      "collectedDate": "2026-12-08",
+      "collectedAt": "2026-12-08T21:58:09.712Z",
+      "sourceGeneratedAt": "2026-12-08",
+      "calibration": {
+        "asOfDate": "2026-12-08",
+        "adjustment": 0.12,
+        "sampleDays": 23,
+        "meanRawBias": 0.425475257449386,
+        "active": true,
+        "version": 2
+      },
+      "points": [
+        {
+          "target": "2026-12-10T00:00",
+          "forecastSpotExVat": 0.7686,
+          "rawForecastSpotExVat": 0.6486
+        },
+        {
+          "target": "2026-12-10T01:00",
+          "forecastSpotExVat": 0.7694,
+          "rawForecastSpotExVat": 0.6494
+        },
+        {
+          "target": "2026-12-10T02:00",
+          "forecastSpotExVat": 0.7186,
+          "rawForecastSpotExVat": 0.5986
+        },
+        {
+          "target": "2026-12-10T03:00",
+          "forecastSpotExVat": 0.737,
+          "rawForecastSpotExVat": 0.617
+        },
+        {
+          "target": "2026-12-10T04:00",
+          "forecastSpotExVat": 0.8421,
+          "rawForecastSpotExVat": 0.7221
+        },
+        {
+          "target": "2026-12-10T05:00",
+          "forecastSpotExVat": 0.7949,
+          "rawForecastSpotExVat": 0.6749
+        },
+        {
+          "target": "2026-12-10T06:00",
+          "forecastSpotExVat": 1.0772,
+          "rawForecastSpotExVat": 0.9572
+        },
+        {
+          "target": "2026-12-10T07:00",
+          "forecastSpotExVat": 1.7586,
+          "rawForecastSpotExVat": 1.6386
+        },
+        {
+          "target": "2026-12-10T08:00",
+          "forecastSpotExVat": 2.1561,
+          "rawForecastSpotExVat": 2.0361
+        },
+        {
+          "target": "2026-12-10T09:00",
+          "forecastSpotExVat": 2.1101,
+          "rawForecastSpotExVat": 1.9901
+        },
+        {
+          "target": "2026-12-10T10:00",
+          "forecastSpotExVat": 1.83,
+          "rawForecastSpotExVat": 1.71
+        },
+        {
+          "target": "2026-12-10T11:00",
+          "forecastSpotExVat": 1.7042,
+          "rawForecastSpotExVat": 1.5842
+        },
+        {
+          "target": "2026-12-10T12:00",
+          "forecastSpotExVat": 1.8373,
+          "rawForecastSpotExVat": 1.7173
+        },
+        {
+          "target": "2026-12-10T13:00",
+          "forecastSpotExVat": 1.7657,
+          "rawForecastSpotExVat": 1.6457
+        },
+        {
+          "target": "2026-12-10T14:00",
+          "forecastSpotExVat": 2.0289,
+          "rawForecastSpotExVat": 1.9089
+        },
+        {
+          "target": "2026-12-10T15:00",
+          "forecastSpotExVat": 1.9428,
+          "rawForecastSpotExVat": 1.8228
+        },
+        {
+          "target": "2026-12-10T16:00",
+          "forecastSpotExVat": 2.1077,
+          "rawForecastSpotExVat": 1.9877
+        },
+        {
+          "target": "2026-12-10T17:00",
+          "forecastSpotExVat": 2.0522,
+          "rawForecastSpotExVat": 1.9322
+        },
+        {
+          "target": "2026-12-10T18:00",
+          "forecastSpotExVat": 2.0497,
+          "rawForecastSpotExVat": 1.9297
+        },
+        {
+          "target": "2026-12-10T19:00",
+          "forecastSpotExVat": 1.7935,
+          "rawForecastSpotExVat": 1.6735
+        },
+        {
+          "target": "2026-12-10T20:00",
+          "forecastSpotExVat": 1.4725,
+          "rawForecastSpotExVat": 1.3525
+        },
+        {
+          "target": "2026-12-10T21:00",
+          "forecastSpotExVat": 1.2452,
+          "rawForecastSpotExVat": 1.1252
+        },
+        {
+          "target": "2026-12-10T22:00",
+          "forecastSpotExVat": 1.1033,
+          "rawForecastSpotExVat": 0.9833
+        },
+        {
+          "target": "2026-12-10T23:00",
+          "forecastSpotExVat": 0.8153,
+          "rawForecastSpotExVat": 0.6953
+        },
+        {
+          "target": "2026-12-11T00:00",
+          "forecastSpotExVat": 0.8938,
+          "rawForecastSpotExVat": 0.7738
+        },
+        {
+          "target": "2026-12-11T01:00",
+          "forecastSpotExVat": 0.9111,
+          "rawForecastSpotExVat": 0.7911
+        },
+        {
+          "target": "2026-12-11T02:00",
+          "forecastSpotExVat": 0.8847,
+          "rawForecastSpotExVat": 0.7647
+        },
+        {
+          "target": "2026-12-11T03:00",
+          "forecastSpotExVat": 0.8157,
+          "rawForecastSpotExVat": 0.6957
+        },
+        {
+          "target": "2026-12-11T04:00",
+          "forecastSpotExVat": 0.8077,
+          "rawForecastSpotExVat": 0.6877
+        },
+        {
+          "target": "2026-12-11T05:00",
+          "forecastSpotExVat": 0.8513,
+          "rawForecastSpotExVat": 0.7313
+        },
+        {
+          "target": "2026-12-11T06:00",
+          "forecastSpotExVat": 1.235,
+          "rawForecastSpotExVat": 1.115
+        },
+        {
+          "target": "2026-12-11T07:00",
+          "forecastSpotExVat": 1.6395,
+          "rawForecastSpotExVat": 1.5195
+        },
+        {
+          "target": "2026-12-11T08:00",
+          "forecastSpotExVat": 2.0878,
+          "rawForecastSpotExVat": 1.9678
+        },
+        {
+          "target": "2026-12-11T09:00",
+          "forecastSpotExVat": 1.9816,
+          "rawForecastSpotExVat": 1.8616
+        },
+        {
+          "target": "2026-12-11T10:00",
+          "forecastSpotExVat": 1.7004,
+          "rawForecastSpotExVat": 1.5804
+        },
+        {
+          "target": "2026-12-11T11:00",
+          "forecastSpotExVat": 1.6013,
+          "rawForecastSpotExVat": 1.4813
+        },
+        {
+          "target": "2026-12-11T12:00",
+          "forecastSpotExVat": 1.4778,
+          "rawForecastSpotExVat": 1.3578
+        },
+        {
+          "target": "2026-12-11T13:00",
+          "forecastSpotExVat": 1.5131,
+          "rawForecastSpotExVat": 1.3931
+        },
+        {
+          "target": "2026-12-11T14:00",
+          "forecastSpotExVat": 1.5599,
+          "rawForecastSpotExVat": 1.4399
+        },
+        {
+          "target": "2026-12-11T15:00",
+          "forecastSpotExVat": 1.7392,
+          "rawForecastSpotExVat": 1.6192
+        },
+        {
+          "target": "2026-12-11T16:00",
+          "forecastSpotExVat": 1.8762,
+          "rawForecastSpotExVat": 1.7562
+        },
+        {
+          "target": "2026-12-11T17:00",
+          "forecastSpotExVat": 1.8831,
+          "rawForecastSpotExVat": 1.7631
+        },
+        {
+          "target": "2026-12-11T18:00",
+          "forecastSpotExVat": 1.7332,
+          "rawForecastSpotExVat": 1.6132
+        },
+        {
+          "target": "2026-12-11T19:00",
+          "forecastSpotExVat": 1.686,
+          "rawForecastSpotExVat": 1.566
+        },
+        {
+          "target": "2026-12-11T20:00",
+          "forecastSpotExVat": 1.4425,
+          "rawForecastSpotExVat": 1.3225
+        },
+        {
+          "target": "2026-12-11T21:00",
+          "forecastSpotExVat": 1.3093,
+          "rawForecastSpotExVat": 1.1893
+        },
+        {
+          "target": "2026-12-11T22:00",
+          "forecastSpotExVat": 1.3176,
+          "rawForecastSpotExVat": 1.1976
+        },
+        {
+          "target": "2026-12-11T23:00",
+          "forecastSpotExVat": 1.1152,
+          "rawForecastSpotExVat": 0.9952
+        },
+        {
+          "target": "2026-12-12T00:00",
+          "forecastSpotExVat": 1.5912,
+          "rawForecastSpotExVat": 1.4712
+        },
+        {
+          "target": "2026-12-12T01:00",
+          "forecastSpotExVat": 1.5888,
+          "rawForecastSpotExVat": 1.4688
+        },
+        {
+          "target": "2026-12-12T02:00",
+          "forecastSpotExVat": 1.5574,
+          "rawForecastSpotExVat": 1.4374
+        },
+        {
+          "target": "2026-12-12T03:00",
+          "forecastSpotExVat": 1.5371,
+          "rawForecastSpotExVat": 1.4171
+        },
+        {
+          "target": "2026-12-12T04:00",
+          "forecastSpotExVat": 1.5328,
+          "rawForecastSpotExVat": 1.4128
+        },
+        {
+          "target": "2026-12-12T05:00",
+          "forecastSpotExVat": 1.565,
+          "rawForecastSpotExVat": 1.445
+        },
+        {
+          "target": "2026-12-12T06:00",
+          "forecastSpotExVat": 1.6158,
+          "rawForecastSpotExVat": 1.4958
+        },
+        {
+          "target": "2026-12-12T07:00",
+          "forecastSpotExVat": 1.6955,
+          "rawForecastSpotExVat": 1.5755
+        },
+        {
+          "target": "2026-12-12T08:00",
+          "forecastSpotExVat": 1.8092,
+          "rawForecastSpotExVat": 1.6892
+        },
+        {
+          "target": "2026-12-12T09:00",
+          "forecastSpotExVat": 1.8533,
+          "rawForecastSpotExVat": 1.7333
+        },
+        {
+          "target": "2026-12-12T10:00",
+          "forecastSpotExVat": 1.7715,
+          "rawForecastSpotExVat": 1.6515
+        },
+        {
+          "target": "2026-12-12T11:00",
+          "forecastSpotExVat": 1.6312,
+          "rawForecastSpotExVat": 1.5112
+        },
+        {
+          "target": "2026-12-12T12:00",
+          "forecastSpotExVat": 1.5968,
+          "rawForecastSpotExVat": 1.4768
+        },
+        {
+          "target": "2026-12-12T13:00",
+          "forecastSpotExVat": 1.5759,
+          "rawForecastSpotExVat": 1.4559
+        },
+        {
+          "target": "2026-12-12T14:00",
+          "forecastSpotExVat": 1.7966,
+          "rawForecastSpotExVat": 1.6766
+        },
+        {
+          "target": "2026-12-12T15:00",
+          "forecastSpotExVat": 2.1151,
+          "rawForecastSpotExVat": 1.9951
+        },
+        {
+          "target": "2026-12-12T16:00",
+          "forecastSpotExVat": 2.4125,
+          "rawForecastSpotExVat": 2.2925
+        },
+        {
+          "target": "2026-12-12T17:00",
+          "forecastSpotExVat": 2.5014,
+          "rawForecastSpotExVat": 2.3814
+        },
+        {
+          "target": "2026-12-12T18:00",
+          "forecastSpotExVat": 2.4388,
+          "rawForecastSpotExVat": 2.3188
+        },
+        {
+          "target": "2026-12-12T19:00",
+          "forecastSpotExVat": 2.306,
+          "rawForecastSpotExVat": 2.186
+        },
+        {
+          "target": "2026-12-12T20:00",
+          "forecastSpotExVat": 1.9905,
+          "rawForecastSpotExVat": 1.8705
+        },
+        {
+          "target": "2026-12-12T21:00",
+          "forecastSpotExVat": 1.8781,
+          "rawForecastSpotExVat": 1.7581
+        }
+      ]
+    },
+    {
+      "area": "DK2",
+      "collectedDate": "2026-12-08",
+      "collectedAt": "2026-12-08T21:58:09.712Z",
+      "sourceGeneratedAt": "2026-12-08",
+      "calibration": {
+        "asOfDate": "2026-12-08",
+        "adjustment": 0.12,
+        "sampleDays": 23,
+        "meanRawBias": 0.4222153439358319,
+        "active": true,
+        "version": 2
+      },
+      "points": [
+        {
+          "target": "2026-12-10T00:00",
+          "forecastSpotExVat": 0.688,
+          "rawForecastSpotExVat": 0.568
+        },
+        {
+          "target": "2026-12-10T01:00",
+          "forecastSpotExVat": 0.7314,
+          "rawForecastSpotExVat": 0.6114
+        },
+        {
+          "target": "2026-12-10T02:00",
+          "forecastSpotExVat": 0.5803,
+          "rawForecastSpotExVat": 0.4603
+        },
+        {
+          "target": "2026-12-10T03:00",
+          "forecastSpotExVat": 0.6024,
+          "rawForecastSpotExVat": 0.4824
+        },
+        {
+          "target": "2026-12-10T04:00",
+          "forecastSpotExVat": 0.6235,
+          "rawForecastSpotExVat": 0.5035
+        },
+        {
+          "target": "2026-12-10T05:00",
+          "forecastSpotExVat": 0.7332,
+          "rawForecastSpotExVat": 0.6132
+        },
+        {
+          "target": "2026-12-10T06:00",
+          "forecastSpotExVat": 1.13,
+          "rawForecastSpotExVat": 1.01
+        },
+        {
+          "target": "2026-12-10T07:00",
+          "forecastSpotExVat": 1.6283,
+          "rawForecastSpotExVat": 1.5083
+        },
+        {
+          "target": "2026-12-10T08:00",
+          "forecastSpotExVat": 1.777,
+          "rawForecastSpotExVat": 1.657
+        },
+        {
+          "target": "2026-12-10T09:00",
+          "forecastSpotExVat": 1.7151,
+          "rawForecastSpotExVat": 1.5951
+        },
+        {
+          "target": "2026-12-10T10:00",
+          "forecastSpotExVat": 1.5815,
+          "rawForecastSpotExVat": 1.4615
+        },
+        {
+          "target": "2026-12-10T11:00",
+          "forecastSpotExVat": 1.4666,
+          "rawForecastSpotExVat": 1.3466
+        },
+        {
+          "target": "2026-12-10T12:00",
+          "forecastSpotExVat": 1.4855,
+          "rawForecastSpotExVat": 1.3655
+        },
+        {
+          "target": "2026-12-10T13:00",
+          "forecastSpotExVat": 1.7285,
+          "rawForecastSpotExVat": 1.6085
+        },
+        {
+          "target": "2026-12-10T14:00",
+          "forecastSpotExVat": 1.9046,
+          "rawForecastSpotExVat": 1.7846
+        },
+        {
+          "target": "2026-12-10T15:00",
+          "forecastSpotExVat": 2.029,
+          "rawForecastSpotExVat": 1.909
+        },
+        {
+          "target": "2026-12-10T16:00",
+          "forecastSpotExVat": 2.1771,
+          "rawForecastSpotExVat": 2.0571
+        },
+        {
+          "target": "2026-12-10T17:00",
+          "forecastSpotExVat": 2.1194,
+          "rawForecastSpotExVat": 1.9994
+        },
+        {
+          "target": "2026-12-10T18:00",
+          "forecastSpotExVat": 2.1264,
+          "rawForecastSpotExVat": 2.0064
+        },
+        {
+          "target": "2026-12-10T19:00",
+          "forecastSpotExVat": 1.9839,
+          "rawForecastSpotExVat": 1.8639
+        },
+        {
+          "target": "2026-12-10T20:00",
+          "forecastSpotExVat": 1.7036,
+          "rawForecastSpotExVat": 1.5836
+        },
+        {
+          "target": "2026-12-10T21:00",
+          "forecastSpotExVat": 1.495,
+          "rawForecastSpotExVat": 1.375
+        },
+        {
+          "target": "2026-12-10T22:00",
+          "forecastSpotExVat": 1.2513,
+          "rawForecastSpotExVat": 1.1313
+        },
+        {
+          "target": "2026-12-10T23:00",
+          "forecastSpotExVat": 0.9586,
+          "rawForecastSpotExVat": 0.8386
+        },
+        {
+          "target": "2026-12-11T00:00",
+          "forecastSpotExVat": 1.081,
+          "rawForecastSpotExVat": 0.961
+        },
+        {
+          "target": "2026-12-11T01:00",
+          "forecastSpotExVat": 1.0899,
+          "rawForecastSpotExVat": 0.9699
+        },
+        {
+          "target": "2026-12-11T02:00",
+          "forecastSpotExVat": 1.0363,
+          "rawForecastSpotExVat": 0.9163
+        },
+        {
+          "target": "2026-12-11T03:00",
+          "forecastSpotExVat": 0.974,
+          "rawForecastSpotExVat": 0.854
+        },
+        {
+          "target": "2026-12-11T04:00",
+          "forecastSpotExVat": 0.907,
+          "rawForecastSpotExVat": 0.787
+        },
+        {
+          "target": "2026-12-11T05:00",
+          "forecastSpotExVat": 0.842,
+          "rawForecastSpotExVat": 0.722
+        },
+        {
+          "target": "2026-12-11T06:00",
+          "forecastSpotExVat": 1.3328,
+          "rawForecastSpotExVat": 1.2128
+        },
+        {
+          "target": "2026-12-11T07:00",
+          "forecastSpotExVat": 1.7788,
+          "rawForecastSpotExVat": 1.6588
+        },
+        {
+          "target": "2026-12-11T08:00",
+          "forecastSpotExVat": 2.077,
+          "rawForecastSpotExVat": 1.957
+        },
+        {
+          "target": "2026-12-11T09:00",
+          "forecastSpotExVat": 1.7895,
+          "rawForecastSpotExVat": 1.6695
+        },
+        {
+          "target": "2026-12-11T10:00",
+          "forecastSpotExVat": 1.6626,
+          "rawForecastSpotExVat": 1.5426
+        },
+        {
+          "target": "2026-12-11T11:00",
+          "forecastSpotExVat": 1.6,
+          "rawForecastSpotExVat": 1.48
+        },
+        {
+          "target": "2026-12-11T12:00",
+          "forecastSpotExVat": 1.4599,
+          "rawForecastSpotExVat": 1.3399
+        },
+        {
+          "target": "2026-12-11T13:00",
+          "forecastSpotExVat": 1.5594,
+          "rawForecastSpotExVat": 1.4394
+        },
+        {
+          "target": "2026-12-11T14:00",
+          "forecastSpotExVat": 1.6185,
+          "rawForecastSpotExVat": 1.4985
+        },
+        {
+          "target": "2026-12-11T15:00",
+          "forecastSpotExVat": 1.8338,
+          "rawForecastSpotExVat": 1.7138
+        },
+        {
+          "target": "2026-12-11T16:00",
+          "forecastSpotExVat": 1.9078,
+          "rawForecastSpotExVat": 1.7878
+        },
+        {
+          "target": "2026-12-11T17:00",
+          "forecastSpotExVat": 1.9086,
+          "rawForecastSpotExVat": 1.7886
+        },
+        {
+          "target": "2026-12-11T18:00",
+          "forecastSpotExVat": 1.7724,
+          "rawForecastSpotExVat": 1.6524
+        },
+        {
+          "target": "2026-12-11T19:00",
+          "forecastSpotExVat": 1.6101,
+          "rawForecastSpotExVat": 1.4901
+        },
+        {
+          "target": "2026-12-11T20:00",
+          "forecastSpotExVat": 1.4101,
+          "rawForecastSpotExVat": 1.2901
+        },
+        {
+          "target": "2026-12-11T21:00",
+          "forecastSpotExVat": 1.1639,
+          "rawForecastSpotExVat": 1.0439
+        },
+        {
+          "target": "2026-12-11T22:00",
+          "forecastSpotExVat": 1.1762,
+          "rawForecastSpotExVat": 1.0562
+        },
+        {
+          "target": "2026-12-11T23:00",
+          "forecastSpotExVat": 0.9445,
+          "rawForecastSpotExVat": 0.8245
+        },
+        {
+          "target": "2026-12-12T00:00",
+          "forecastSpotExVat": 1.5889,
+          "rawForecastSpotExVat": 1.4689
+        },
+        {
+          "target": "2026-12-12T01:00",
+          "forecastSpotExVat": 1.5657,
+          "rawForecastSpotExVat": 1.4457
+        },
+        {
+          "target": "2026-12-12T02:00",
+          "forecastSpotExVat": 1.5527,
+          "rawForecastSpotExVat": 1.4327
+        },
+        {
+          "target": "2026-12-12T03:00",
+          "forecastSpotExVat": 1.5579,
+          "rawForecastSpotExVat": 1.4379
+        },
+        {
+          "target": "2026-12-12T04:00",
+          "forecastSpotExVat": 1.5817,
+          "rawForecastSpotExVat": 1.4617
+        },
+        {
+          "target": "2026-12-12T05:00",
+          "forecastSpotExVat": 1.6235,
+          "rawForecastSpotExVat": 1.5035
+        },
+        {
+          "target": "2026-12-12T06:00",
+          "forecastSpotExVat": 1.7212,
+          "rawForecastSpotExVat": 1.6012
+        },
+        {
+          "target": "2026-12-12T07:00",
+          "forecastSpotExVat": 1.8043,
+          "rawForecastSpotExVat": 1.6843
+        },
+        {
+          "target": "2026-12-12T08:00",
+          "forecastSpotExVat": 1.961,
+          "rawForecastSpotExVat": 1.841
+        },
+        {
+          "target": "2026-12-12T09:00",
+          "forecastSpotExVat": 1.9065,
+          "rawForecastSpotExVat": 1.7865
+        },
+        {
+          "target": "2026-12-12T10:00",
+          "forecastSpotExVat": 1.8136,
+          "rawForecastSpotExVat": 1.6936
+        },
+        {
+          "target": "2026-12-12T11:00",
+          "forecastSpotExVat": 1.8639,
+          "rawForecastSpotExVat": 1.7439
+        },
+        {
+          "target": "2026-12-12T12:00",
+          "forecastSpotExVat": 1.8252,
+          "rawForecastSpotExVat": 1.7052
+        },
+        {
+          "target": "2026-12-12T13:00",
+          "forecastSpotExVat": 1.8717,
+          "rawForecastSpotExVat": 1.7517
+        },
+        {
+          "target": "2026-12-12T14:00",
+          "forecastSpotExVat": 1.9492,
+          "rawForecastSpotExVat": 1.8292
+        },
+        {
+          "target": "2026-12-12T15:00",
+          "forecastSpotExVat": 2.1698,
+          "rawForecastSpotExVat": 2.0498
+        },
+        {
+          "target": "2026-12-12T16:00",
+          "forecastSpotExVat": 2.4059,
+          "rawForecastSpotExVat": 2.2859
+        },
+        {
+          "target": "2026-12-12T17:00",
+          "forecastSpotExVat": 2.6384,
+          "rawForecastSpotExVat": 2.5184
+        },
+        {
+          "target": "2026-12-12T18:00",
+          "forecastSpotExVat": 2.5174,
+          "rawForecastSpotExVat": 2.3974
+        },
+        {
+          "target": "2026-12-12T19:00",
+          "forecastSpotExVat": 2.4412,
+          "rawForecastSpotExVat": 2.3212
+        },
+        {
+          "target": "2026-12-12T20:00",
+          "forecastSpotExVat": 2.3951,
+          "rawForecastSpotExVat": 2.2751
+        },
+        {
+          "target": "2026-12-12T21:00",
+          "forecastSpotExVat": 2.1528,
+          "rawForecastSpotExVat": 2.0328
+        }
+      ]
     }
   ]
 }
