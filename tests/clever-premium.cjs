@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const { cleverHourApplies, cleverRate, cleverMonthToDate, explanationLines } = require("../clever.js");
+const { cleverHourApplies, cleverRate, cleverMonthToDate, explanationLines, rateHistory } = require("../clever.js");
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
 // v32: Clever One Business Premium regnes over hele døgnet; Business er uændret.
 {
@@ -18,7 +18,7 @@ const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
   const premium = cleverMonthToDate(data, now, "premium");
   near(premium.spot, ((1 * 6 + 2 * 18) / 24 + (1.2 * 6 + 2.4 * 18) / 24) / 2);
   assert.equal(premium.hours, 48); assert.equal(premium.expectedHours, 48); assert.equal(premium.lastDay.getDate(), 2);
-  assert.ok(cleverRate(premium.spot).rate > cleverRate(business.spot).rate);
+  assert.ok(cleverRate(premium.spot, "premium", now).rate > cleverRate(business.spot, "business", now).rate);
 }
 // v33: Premium-bjælken har sin egen forklaring: hele døgnet, egen sats og forskellen til Business.
 {
@@ -35,5 +35,14 @@ const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
   assert.equal(explanationLines("premium", 1.5, new Date(2026, 11, 3), 1.72).example, "Du får: ladede kWh × satsen. Lader du fx 100 kWh, får du 150 kr.");
   // Business-boksen nævner ikke Premium.
   assert.ok(!JSON.stringify(explanationLines("business", 1.72, new Date(2026, 11, 3))).includes("Premium"));
+}
+// v34: påmindelse om ladebrik/app kun for Premium, og 12 måneders historik med skøn for den igangværende.
+{
+  assert.ok(explanationLines("premium", 2, new Date(2027, 0, 1)).warning.includes("ladebrik"));
+  assert.equal(explanationLines("business", 2, new Date(2027, 0, 1)).warning, null);
+  const rows = rateHistory(new Date(2027, 0, 1), 1.5);
+  assert.equal(rows.length, 12); assert.equal(rows[10].rate, 2.474); assert.equal(rows[10].estimate, false);
+  assert.equal(rows[11].rate, 1.5); assert.equal(rows[11].estimate, true);
+  assert.equal(rateHistory(new Date(2027, 0, 1), null).length, 11);
 }
 console.log("Clever Premium bestået.");

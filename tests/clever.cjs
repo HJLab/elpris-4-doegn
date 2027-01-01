@@ -2,11 +2,20 @@ const assert = require("node:assert/strict");
 const { cleverHourApplies, cleverRate, cleverMonthToDate, rowsToHours } = require("../clever.js");
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
 
-// Clevers egen opstilling for november 2026 skal ramme 2,090 kr./kWh.
+// Clevers egne opstillinger for erhverv, december 2026: Business 1,595 og Premium 2,474 kr./kWh; Premium november 2,983.
 {
-  const r = cleverRate(1.4634);
-  assert.equal(r.spot, 1.463); assert.equal(r.vat, 0.417); assert.equal(r.rate, 2.09);
+  const dec = new Date(2026, 11, 15);
+  const b = cleverRate(1.017, "business", dec);
+  assert.equal(b.spot, 1.042); assert.equal(b.vat, 0.319); assert.equal(b.rate, 1.595);
+  const p = cleverRate(1.381, "premium", dec);
+  assert.equal(p.spot, 1.456); assert.equal(p.vat, 0.495); assert.equal(p.rate, 2.474);
+  assert.equal(cleverRate(1.788, "premium", new Date(2026, 10, 15)).rate, 2.983);
   assert.equal(cleverRate(null), null);
+  // Energinets tarif faldt 1 øre 1. januar 2027 (1,25 øre med moms).
+  near(Math.round((p.rate - cleverRate(1.381, "premium", new Date(2027, 0, 15)).rate) * 1000) / 1000, 0.013);
+  // Sommer: månedsgennemsnit af spot april–september 2026 giver Clevers Premium-satser inden for 0,3 øre.
+  [[3, 0.6073, 1.257], [4, 0.7457, 1.431], [5, 0.8187, 1.523], [6, 0.7648, 1.455], [7, 0.9425, 1.678], [8, 1.0623, 1.826]]
+    .forEach(([m, spot, rate]) => assert.ok(Math.abs(cleverRate(spot, "premium", new Date(2026, m, 15)).rate - rate) < 0.003, `måned ${m + 1}`));
 }
 // Clevers timer (Business).
 {
@@ -77,7 +86,7 @@ console.log("Clever-sats bestået.");
   const mk = (v) => new Map(v.map((x, h) => [`h${h}`, { date: new Date(2026, 11, 1, h), spotExVat: x, kind: "actual" }]));
   const r = cleverMonthToDate({ DK1: mk(dk1), DK2: mk(dk2) }, new Date(2026, 11, 2, 15));
   near(Math.round(r.spot * 1e5) / 1e5, 1.17128);
-  assert.equal(cleverRate(r.spot).rate, 1.725);
+  assert.equal(cleverRate(r.spot, "business", new Date(2026, 11, 2)).rate, 1.788);
 }
 // Rækker fra kilden: time- og kvartersopløsning, ugyldige rækker og tomme svar.
 {

@@ -42,6 +42,15 @@
     .clever-steps-title { margin: 14px 0 4px; font-weight: 750; }
     .clever-steps { margin: 0 0 4px; padding-left: 22px; line-height: 1.5; }
     .clever-steps li { margin: 6px 0; }
+    /* v34: Premium som hovedtal, påmindelse og satsen måned for måned */
+    #cleverBar { cursor: pointer; }
+    .clever-warning { margin: 12px 0; padding: 9px 12px; border-left: 4px solid var(--amber); border-radius: 8px; background: var(--amber-bg); line-height: 1.45; }
+    .clever-history { list-style: none; margin: 6px 0 12px; padding: 0; font-size: .82rem; }
+    .clever-history li { display: grid; grid-template-columns: 3.6rem 1fr 4.8rem; align-items: center; gap: 8px; margin: 5px 0; }
+    .clever-history-track { height: 10px; }
+    .clever-history-track i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--blue); opacity: .55; }
+    .clever-history .is-estimate { font-weight: 750; }
+    .clever-history .is-estimate i { opacity: 1; }
   </style>
 </head>
 <body>
@@ -49,7 +58,7 @@
     <div>
       <p id="profileSummary" class="eyebrow">DK2 · Østdanmark · Radius · Modstrøm</p>
       <h1>Elpris – næste 4 dage</h1>
-      <span class="app-version">Version v33</span>
+      <span class="app-version">Version v34</span>
     </div>
     <div class="top-actions">
       <button id="settingsButton" class="secondary-button" type="button">Indstillinger</button>
@@ -70,6 +79,7 @@
       <div class="month-average-text">
         <span id="cleverBarLabel" class="summary-label">Clever-sats indtil nu</span>
         <span id="cleverBarNote" class="summary-note">Henter…</span>
+        <span id="cleverBarCompare" class="summary-note" hidden></span>
       </div>
       <strong id="cleverBarPrice">–</strong>
     </section>
