@@ -16,6 +16,11 @@ const CONFIG = Object.freeze({
   radiusInclVat: {
     summer: { low: 0.1327, high: 0.1991, peak: 0.5176 },
     winter: { low: 0.1327, high: 0.3982, peak: 1.1945 }
+  },
+  // v34: Radius Elnet fra 1. januar 2027 (radiuselnet.dk; sommer fra stromligning.dk).
+  radius2027InclVat: {
+    summer: { low: 0.1449, high: 0.2174, peak: 0.5652 },
+    winter: { low: 0.1449, high: 0.4347, peak: 1.3042 }
   }
 });
 
@@ -430,7 +435,7 @@ function seasonalGridTariff(date, tariffSet) {
 }
 
 function ceriusTariff(date) { return seasonalGridTariff(date, CONFIG.ceriusInclVat); }
-function radiusTariff(date) { return seasonalGridTariff(date, CONFIG.radiusInclVat); }
+function radiusTariff(date) { return seasonalGridTariff(date, date.getFullYear() >= 2027 ? CONFIG.radius2027InclVat : CONFIG.radiusInclVat); }
 
 function gridTariff(date, activeSettings = settings) {
   if (activeSettings.gridCompany === "radius") return radiusTariff(date);
