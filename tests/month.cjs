@@ -54,3 +54,4 @@ require("./clever.cjs");
 require("./clever-forklaring.cjs");
 // v32: Premium-satsen (hele døgnet).
 require("./clever-premium.cjs");
+require("./clever-forrige.cjs");
