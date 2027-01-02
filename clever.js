@@ -23,6 +23,8 @@
     "2026-01": 1.720, "2026-02": 1.692, "2026-03": 1.622, "2026-04": 1.257, "2026-05": 1.431, "2026-06": 1.523,
     "2026-07": 1.455, "2026-08": 1.678, "2026-09": 1.826, "2026-10": 2.256, "2026-11": 2.983, "2026-12": 2.474
   });
+  // Business-satser for måneder før Premium-skiftet 1. januar 2027.
+  const OFFICIAL_BUSINESS = Object.freeze({ "2026-12": 1.595 });
   const hasDocument = typeof document !== "undefined";
   const fmtPrice = new Intl.NumberFormat("da-DK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const fmtShortMonth = new Intl.DateTimeFormat("da-DK", { month: "short" });
@@ -78,8 +80,8 @@
   // Gennemsnitlig spot i Clevers timer fra den 1. til og med i går (gennemsnit af DK1 og DK2).
   // Den 1. i måneden findes ingen afsluttede døgn; så bruges dagens allerede offentliggjorte timer.
   // Kun timer, der findes for begge områder, tæller med, så et manglende døgn i ét område ikke skævvrider tallet.
-  function cleverMonthToDate(hoursByArea, now = new Date(), plan = "business") {
-    const monthStart = startOfMonth(now);
+  function cleverMonthToDate(hoursByArea, now = new Date(), plan = "business", month = now) {
+    const monthStart = startOfMonth(month);
     const today = startOfDay(now);
     const firstDay = today.getTime() === monthStart.getTime();
     const end = firstDay ? new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1) : today;
@@ -97,6 +99,11 @@
     const lastDay = firstDay ? today : new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
     if (!values.length) return { spot: null, hours: 0, expectedHours, lastDay: null };
     return { spot: mean(values), hours: values.length, expectedHours, lastDay };
+  }
+
+  // Hele måneden: alle timer i den måned, som datoen ligger i.
+  function cleverFullMonth(hoursByArea, date, plan = "business") {
+    return cleverMonthToDate(hoursByArea, new Date(date.getFullYear(), date.getMonth() + 1, 1), plan, date);
   }
 
   // Et døgns officielle spotpriser (kr./kWh ekskl. moms) fra elprisenligenu.dk som 24 timeværdier.
@@ -298,6 +305,38 @@
     bar.style.touchAction = "manipulation";
   }
 
+  // v35: sidste måneds sats. Business til og med 2026, Premium fra januar 2027.
+  // Den officielle sats bruges, når den er lagt ind; ellers skønnes den af hele månedens timer.
+  function previousMonth(now) {
+    const last = new Date(now.getFullYear(), now.getMonth(), 0);
+    const key = `${last.getFullYear()}-${pad(last.getMonth() + 1)}`;
+    const plan = last.getFullYear() >= 2027 ? "premium" : "business";
+    const rate = (plan === "premium" ? OFFICIAL_PREMIUM : OFFICIAL_BUSINESS)[key];
+    return { last, plan, official: Number.isFinite(rate) ? rate : null };
+  }
+
+  async function renderPreviousMonth() {
+    const bar = document.getElementById("cleverPrevBar");
+    if (!bar) return;
+    const now = new Date();
+    const { last, plan, official } = previousMonth(now);
+    let rate = official;
+    let incomplete = false;
+    if (rate === null) {
+      const data = await fetchCleverMonth(last);
+      const result = cleverFullMonth(data, last, plan);
+      const calc = cleverRate(result.spot, plan, last);
+      rate = calc ? calc.rate : null;
+      incomplete = result.hours < result.expectedHours - 1;
+    }
+    bar.hidden = false;
+    document.getElementById("cleverPrevLabel").textContent = `Clever-sats ${fmtMonth.format(last)}`;
+    document.getElementById("cleverPrevNote").textContent = `${plan === "premium" ? "Premium" : "Business"} · `
+      + (official !== null ? "Clevers officielle sats" : rate === null ? "priserne kunne ikke hentes" : "skøn")
+      + (rate !== null && incomplete ? " · nogle timer mangler" : "");
+    document.getElementById("cleverPrevPrice").textContent = rate === null ? "–" : `${fmtPrice.format(rateInOre(rate) / 100)} kr./kWh`;
+  }
+
   async function renderCleverBar() {
     const bar = document.getElementById("cleverBar");
     if (!bar) return;
@@ -330,12 +369,15 @@
   if (hasDocument && document.getElementById("cleverBar")) {
     enableLongPress(document.getElementById("cleverBar"), "premium");
     renderCleverBar();
+    renderPreviousMonth();
     const refresh = document.getElementById("refreshButton");
     if (refresh) refresh.addEventListener("click", () => renderCleverBar());
     setInterval(renderCleverBar, 60 * 60 * 1000);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) renderCleverBar(); });
+    if (refresh) refresh.addEventListener("click", () => renderPreviousMonth());
+    setInterval(renderPreviousMonth, 60 * 60 * 1000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { renderCleverBar(); renderPreviousMonth(); } });
   }
 
   // Eksporteres kun for de automatiske, lokale kontroller.
-  if (typeof module !== "undefined" && module.exports) module.exports = { cleverHourApplies, cleverRate, cleverMonthToDate, rowsToHours, explanationLines, rateHistory };
+  if (typeof module !== "undefined" && module.exports) module.exports = { cleverHourApplies, cleverRate, cleverMonthToDate, rowsToHours, explanationLines, rateHistory, previousMonth, cleverFullMonth };
 })();
